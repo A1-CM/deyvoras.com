@@ -5,7 +5,7 @@
 @section('content')
 <section class="product-hero">
     <div class="container product-hero-grid"><div><p class="eyebrow product-status"><span></span> PRODUCT STATUS · CURRENT RELEASE</p><h1>Agreement work,<br>with a clearer <em>next.</em></h1><p>Deyvoras brings the source, the review, and the follow-through into one team workspace. Here’s what’s available now, what we’re shaping next, and where NVIDIA SDKs may fit.</p><div class="product-hero-actions"><a class="button" href="{{ route('register') }}">Create a workspace <span>→</span></a><a class="text-link" href="#current">See current status <span>↓</span></a></div></div>
-        <div class="product-hero-art"><div class="product-orbit product-orbit-one"></div><div class="product-orbit product-orbit-two"></div><div class="product-status-card"><span class="eyebrow">PRODUCT SNAPSHOT</span><div><b>01</b><span>AVAILABLE<br>IN WORKSPACE</span></div><div><b>02</b><span>IN PRODUCT<br>DIRECTION</span></div><div><b>03</b><span>SDK<br>EXPLORATION</span></div></div><span class="product-art-label">CURRENT → NEXT → EXPLORE</span></div></div>
+        <div class="product-hero-art"><img class="product-hero-art-image" src="{{ asset('images/product-workspace.svg') }}" alt="Preview of the Deyvoras contract workspace on a laptop" fetchpriority="high"><span class="product-art-label">CURRENT → NEXT → EXPLORE</span></div></div>
 </section>
 
 <section class="product-current section" id="current"><div class="container product-section-heading"><p class="eyebrow">01 / CURRENT STATUS</p><div><h2>Useful agreement work is available <em>today.</em></h2><p>The current release is a human-led workspace. Your team enters and reviews the information; Deyvoras keeps the records and next steps connected.</p></div></div>

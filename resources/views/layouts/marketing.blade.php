@@ -15,7 +15,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
         <div class="container header-inner">
-            <a class="brand" href="{{ route('home') }}" aria-label="Deyvoras home"><img class="brand-mark-image" src="{{ asset('images/logo.svg') }}" alt=""><span>Deyvoras</span></a>
+            <a class="brand" href="{{ route('home') }}" aria-label="Deyvoras home"><img class="brand-mark-image" src="{{ asset('images/logo.svg') }}" alt="Deyvoras"></a>
             <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
             <nav class="site-nav" id="site-nav" aria-label="Main navigation">
                 <a href="{{ route('home') }}#about">About</a>
@@ -37,7 +37,7 @@
 
     <footer class="site-footer">
         <div class="container footer-top">
-            <div class="footer-brand"><a class="brand" href="{{ route('home') }}"><img class="brand-mark-image" src="{{ asset('images/logo.svg') }}" alt=""><span>Deyvoras</span></a><p>Make every agreement easier to find, review, and follow through.</p><div class="footer-socials"><span class="eyebrow">Follow Deyvoras</span><div class="footer-social-links"><a href="https://medium.com/@deyvoras_digital_labs" target="_blank" rel="noopener noreferrer">Medium</a><a href="https://www.facebook.com/Deyvoras/" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.youtube.com/@DeyvorasDigitalLabs" target="_blank" rel="noopener noreferrer">YouTube</a></div></div></div>
+            <div class="footer-brand"><a class="brand" href="{{ route('home') }}" aria-label="Deyvoras home"><img class="brand-mark-image" src="{{ asset('images/logo.svg') }}" alt="Deyvoras"></a><p>Make every agreement easier to find, review, and follow through.</p><div class="footer-socials"><span class="eyebrow">Follow Deyvoras</span><div class="footer-social-links"><a href="https://medium.com/@deyvoras_digital_labs" target="_blank" rel="noopener noreferrer">Medium</a><a href="https://www.facebook.com/Deyvoras/" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.youtube.com/@DeyvorasDigitalLabs" target="_blank" rel="noopener noreferrer">YouTube</a></div></div></div>
             <div class="footer-column"><span class="eyebrow">Explore</span><a href="{{ route('product') }}">Product</a><a href="{{ route('home') }}#about">About</a><a href="{{ route('home') }}#features">Features</a><a href="{{ route('home') }}#workflow">How it works</a><a href="{{ route('home') }}#plans">Plans</a><a href="{{ route('home') }}#faq">FAQ</a></div>
             <div class="footer-column"><span class="eyebrow">Get started</span><a href="{{ route('register') }}">Create a workspace</a><a href="{{ route('login') }}">Sign in</a><a href="{{ route('contact') }}">Contact us</a><a href="mailto:support@deyvoras.com">support@deyvoras.com</a></div>
             <div class="footer-column"><span class="eyebrow">Legal & privacy</span><a href="{{ route('terms') }}">Terms of service</a><a href="{{ route('privacy') }}">Privacy policy</a><button class="cookie-settings-link" type="button" data-cookie-settings>Cookie settings</button></div>

@@ -13,7 +13,7 @@
             <div class="hero-footnote"><span class="footnote-number">01</span><span>Private by organization.<br>Reviewed by your people.</span></div>
         </div>
         <div class="hero-art hero-art-photo">
-            <img class="hero-art-image" src="{{ asset('images/hero-agreements.png') }}" alt="A contract agreement represented as connected review and follow-through work" fetchpriority="high">
+            <picture><source media="(max-width: 720px)" srcset="{{ asset('images/hero-mobile.svg') }}"><img class="hero-art-image" src="{{ asset('images/hero-agreements.png') }}" alt="A contract agreement represented as connected review and follow-through work" fetchpriority="high"></picture>
             <span class="hero-photo-caption">AGREEMENT WORK, IN CLEAR VIEW <span>01 / 03</span></span>
         </div>
     </div>
@@ -23,7 +23,7 @@
 <section class="section home-about" id="about">
     <div class="container about-grid">
         <div class="about-visual">
-            <img class="about-visual-image" src="{{ asset('images/about-team.svg') }}" alt="A team member reviewing agreement work at a laptop" loading="lazy">
+            <img class="about-visual-image" src="{{ asset('images/human-centered.svg') }}" alt="A team member reviewing an agreement at a laptop" loading="lazy">
             <div class="visual-corner visual-corner-top">FIELD NOTES <span>01 / 04</span></div>
             <div class="about-visual-shade"></div><div class="about-quote-mark">“</div><p class="about-visual-caption">LESS HUNTING.<br>MORE KNOWING.</p>
             <div class="visual-corner visual-corner-bottom"><span>THE DEYVORAS APPROACH</span><span>EST. 2024</span></div>

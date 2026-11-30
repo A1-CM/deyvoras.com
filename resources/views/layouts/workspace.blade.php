@@ -9,7 +9,7 @@
 <body class="workspace-body">
 <a class="skip-link" href="#main">Skip to content</a>
 <aside class="workspace-sidebar">
-    <a class="brand workspace-brand" href="{{ route('dashboard') }}"><img class="brand-mark-image" src="{{ asset('images/logo.svg') }}" alt=""><span>Deyvoras</span></a>
+    <a class="brand workspace-brand" href="{{ route('dashboard') }}" aria-label="Deyvoras workspace"><img class="brand-mark-image" src="{{ asset('images/logo.svg') }}" alt="Deyvoras"></a>
     <div class="workspace-org"><span class="org-avatar">{{ strtoupper(substr(auth()->user()->organization?->name ?? 'D', 0, 1)) }}</span><span><b>{{ auth()->user()->organization?->name ?? 'My workspace' }}</b><small>Team workspace</small></span><span class="org-chevron">⌄</span></div>
     <nav class="workspace-nav" id="workspace-nav" aria-label="Workspace navigation">
         <span class="nav-caption">WORKSPACE</span>
