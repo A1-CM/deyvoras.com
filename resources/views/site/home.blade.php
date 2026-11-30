@@ -13,7 +13,7 @@
             <div class="hero-footnote"><span class="footnote-number">01</span><span>Private by organization.<br>Reviewed by your people.</span></div>
         </div>
         <div class="hero-art hero-art-photo">
-            <picture><source media="(max-width: 720px)" srcset="{{ asset('images/hero-mobile.svg') }}"><img class="hero-art-image" src="{{ asset('images/hero-agreements.png') }}" alt="A contract agreement represented as connected review and follow-through work" fetchpriority="high"></picture>
+            <picture><source media="(max-width: 720px)" srcset="{{ asset('images/hero-mobile.webp') }}"><img class="hero-art-image" src="{{ asset('images/hero-agreements.webp') }}" alt="A contract agreement represented as connected review and follow-through work" fetchpriority="high"></picture>
             <span class="hero-photo-caption">AGREEMENT WORK, IN CLEAR VIEW <span>01 / 03</span></span>
         </div>
     </div>
@@ -23,7 +23,7 @@
 <section class="section home-about" id="about">
     <div class="container about-grid">
         <div class="about-visual">
-            <img class="about-visual-image" src="{{ asset('images/human-centered.svg') }}" alt="A team member reviewing an agreement at a laptop" loading="lazy">
+            <img class="about-visual-image" src="{{ asset('images/human-centered.webp') }}" alt="A team member reviewing an agreement at a laptop" loading="lazy">
             <div class="visual-corner visual-corner-top">FIELD NOTES <span>01 / 04</span></div>
             <div class="about-visual-shade"></div><div class="about-quote-mark">“</div><p class="about-visual-caption">LESS HUNTING.<br>MORE KNOWING.</p>
             <div class="visual-corner visual-corner-bottom"><span>THE DEYVORAS APPROACH</span><span>EST. 2024</span></div>
@@ -35,7 +35,7 @@
 <section class="section feature-section" id="features">
     <div class="container section-heading-row"><div><p class="eyebrow">THE WORK, ALL IN ONE VIEW</p><h2>Less scattered.<br><em>More in step.</em></h2></div><p>Deyvoras connects the practical parts of agreement work, from the source file to the next person who needs to act.</p></div>
     <div class="container feature-mosaic">
-        <article class="mosaic-card mosaic-main"><span class="feature-index">01 <i>—</i> REPOSITORY</span><div class="mosaic-art archive-art"><span class="archive-ring"></span><span class="archive-ring"></span><span class="archive-doc">D</span><span class="archive-note">SEARCH<br>BY DETAIL</span></div><h3>A home for every agreement.</h3><p>Keep signed files and useful details together. Find records by title, counterparty, category, or reference.</p><a class="mosaic-link" href="{{ route('register') }}" aria-label="Create a workspace for the agreement repository">Explore the repository <span>→</span></a></article>
+        <article class="mosaic-card mosaic-main"><span class="feature-index">01 <i>—</i> REPOSITORY</span><div class="mosaic-art repository-art"><img src="{{ asset('images/product-workspace.webp') }}" alt="Agreement workspace with a contract and its related work in one view" loading="lazy"></div><h3>A home for every agreement.</h3><p>Keep signed files and useful details together. Find records by title, counterparty, category, or reference.</p><a class="mosaic-link" href="{{ route('register') }}" aria-label="Create a workspace for the agreement repository">Explore the repository <span>→</span></a></article>
         <article class="mosaic-card mosaic-review"><span class="feature-index">02 <i>—</i> REVIEW</span><div class="review-art"><span class="review-pin">✓</span><span class="review-rule"></span><span class="review-rule"></span><span class="review-rule short"></span><span class="review-highlight">REVIEWED</span></div><h3>Human review, made visible.</h3><p>Keep clause notes close to their source and make the review state clear to the whole team.</p></article>
         <article class="mosaic-card mosaic-dates"><span class="feature-index">03 <i>—</i> FOLLOW-THROUGH</span><div class="date-art"><div><small>NEXT MILESTONE</small><strong>18</strong><span>NOV · RENEWAL NOTICE</span></div><i>01 / 03</i></div><h3>Commitments with an owner.</h3><p>Assign follow-ups, add due dates, and see what is open before it slips off the list.</p></article>
     </div>
@@ -52,7 +52,7 @@
 
 <section class="section approach-section" id="approach">
     <div class="container approach-grid"><div class="approach-copy"><p class="eyebrow">A HUMAN-CENTERED FOUNDATION</p><h2>Good tools support judgment. They don’t replace it.</h2><p>Contract details deserve context. Deyvoras keeps recorded information alongside the original agreement and makes review activity visible, so your team can make decisions with the right source in reach.</p><ul class="approach-list"><li><span>01</span> Your organization’s records stay in its workspace</li><li><span>02</span> Source files remain private to signed-in teammates</li><li><span>03</span> Verification means a person checked the detail</li><li><span>04</span> Activity history helps teams keep context</li></ul><p class="approach-note">Deyvoras does not currently extract terms automatically or provide legal advice. Check important details against the source agreement.</p></div>
-        <div class="approach-visual"><div class="approach-visual-head"><span>REVIEW PRINCIPLES</span><span>04 / 04</span></div><div class="approach-orbit"><div class="orbit-label orbit-source">SOURCE</div><div class="orbit-label orbit-team">YOUR TEAM</div><div class="orbit-label orbit-record">RECORD</div><div class="orbit-core"><span>D</span><small>STAY<br>CONNECTED</small></div></div><div class="approach-visual-foot"><span>TRACEABLE BY DESIGN</span><span>HUMAN-REVIEWED</span></div></div></div>
+        <div class="approach-visual"><img class="approach-visual-image" src="{{ asset('images/human-centered.webp') }}" alt="A person reviewing an agreement at a laptop" loading="lazy"><div class="approach-visual-head"><span>REVIEW PRINCIPLES</span><span>04 / 04</span></div><div class="approach-visual-foot"><span>TRACEABLE BY DESIGN</span><span>HUMAN-REVIEWED</span></div></div></div>
 </section>
 
 <section class="testimonial-section" id="stories">
