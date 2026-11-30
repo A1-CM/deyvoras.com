@@ -189,3 +189,181 @@ document.querySelectorAll('[data-sandbox-checkout]').forEach((form) => {
         HTMLFormElement.prototype.submit.call(form);
     });
 });
+
+document.querySelectorAll('[data-workspace-assistant]').forEach((assistant) => {
+    const toggle = assistant.querySelector('[data-assistant-toggle]');
+    const panel = assistant.querySelector('[data-assistant-panel]');
+    const close = assistant.querySelector('[data-assistant-close]');
+    const clear = assistant.querySelector('[data-assistant-clear]');
+    const form = assistant.querySelector('[data-assistant-form]');
+    const input = form.querySelector('[name="message"]');
+    const send = assistant.querySelector('[data-assistant-send]');
+    const messages = assistant.querySelector('[data-assistant-messages]');
+    const status = assistant.querySelector('[data-assistant-status]');
+    const prompts = assistant.querySelector('[data-assistant-prompts]');
+    const conversation = [];
+
+    const addMessage = (role, content, sources = []) => {
+        const message = document.createElement('div');
+        message.className = `assistant-message ${role === 'user' ? 'assistant-message-user' : 'assistant-message-answer'}`;
+        message.textContent = content;
+
+        if (sources.length) {
+            const sourceList = document.createElement('div');
+            sourceList.className = 'assistant-source-list';
+            sources.forEach((source) => {
+                const link = document.createElement('a');
+                link.textContent = source.label;
+                const url = new URL(source.url, window.location.origin);
+                if (url.origin !== window.location.origin) return;
+                link.href = url.toString();
+                sourceList.append(link);
+            });
+            if (sourceList.childElementCount) message.append(sourceList);
+        }
+
+        messages.append(message);
+        messages.scrollTop = messages.scrollHeight;
+        return message;
+    };
+
+    const setOpen = (isOpen) => {
+        panel.hidden = !isOpen;
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) input.focus();
+    };
+
+    toggle.addEventListener('click', () => setOpen(panel.hidden));
+    close.addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !panel.hidden) setOpen(false);
+    });
+
+    clear.addEventListener('click', () => {
+        conversation.length = 0;
+        messages.replaceChildren();
+        addMessage('assistant', 'Ask about a contract, review, obligation, renewal, or notice date. I’ll link to the workspace records I use.');
+        input.value = '';
+        status.textContent = '';
+        prompts.hidden = false;
+    });
+
+    prompts.querySelectorAll('[data-assistant-prompt]').forEach((button) => {
+        button.addEventListener('click', () => {
+            input.value = button.dataset.assistantPrompt;
+            form.requestSubmit();
+        });
+    });
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const question = input.value.trim();
+        if (!question || send.disabled) return;
+
+        addMessage('user', question);
+        conversation.push({ role: 'user', content: question });
+        prompts.hidden = true;
+        input.value = '';
+        send.disabled = true;
+        status.textContent = 'Checking your workspace records…';
+
+        try {
+            const response = await fetch('/workspace/assistant/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content ?? '',
+                },
+                body: JSON.stringify({ message: question, history: conversation.slice(0, -1).slice(-8) }),
+            });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.message ?? 'The assistant is temporarily unavailable.');
+
+            addMessage('assistant', result.answer, result.sources ?? []);
+            conversation.push({ role: 'assistant', content: result.answer });
+            if (conversation.length > 8) conversation.splice(0, conversation.length - 8);
+            status.textContent = '';
+        } catch (error) {
+            addMessage('assistant', error.message || 'The assistant is temporarily unavailable. Please try again shortly.');
+            status.textContent = 'Your workspace records were not changed.';
+        } finally {
+            send.disabled = false;
+            input.focus();
+        }
+    });
+});
+
+document.querySelectorAll('[data-site-assistant]').forEach((assistant) => {
+    const toggle = assistant.querySelector('[data-site-assistant-toggle]');
+    const panel = assistant.querySelector('[data-site-assistant-panel]');
+    const close = assistant.querySelector('[data-site-assistant-close]');
+    const form = assistant.querySelector('[data-site-assistant-form]');
+    const input = form.querySelector('[name="message"]');
+    const send = assistant.querySelector('[data-site-assistant-send]');
+    const messages = assistant.querySelector('[data-site-assistant-messages]');
+    const status = assistant.querySelector('[data-site-assistant-status]');
+    const prompts = assistant.querySelector('[data-site-assistant-prompts]');
+
+    const addMessage = (role, content) => {
+        const message = document.createElement('div');
+        message.className = `assistant-message ${role === 'user' ? 'assistant-message-user' : 'assistant-message-answer'}`;
+        message.textContent = content;
+        messages.append(message);
+        messages.scrollTop = messages.scrollHeight;
+    };
+
+    const setOpen = (isOpen) => {
+        panel.hidden = !isOpen;
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) input.focus();
+    };
+
+    toggle.addEventListener('click', () => setOpen(panel.hidden));
+    close.addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !panel.hidden) setOpen(false);
+    });
+
+    prompts.querySelectorAll('[data-site-assistant-prompt]').forEach((button) => {
+        button.addEventListener('click', () => {
+            input.value = button.dataset.siteAssistantPrompt;
+            form.requestSubmit();
+        });
+    });
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const question = input.value.trim();
+        if (!question || send.disabled) return;
+
+        addMessage('user', question);
+        prompts.hidden = true;
+        input.value = '';
+        send.disabled = true;
+        status.textContent = 'Checking published Deyvoras information…';
+
+        try {
+            const response = await fetch('/assistant/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content ?? '',
+                },
+                body: JSON.stringify({ message: question }),
+            });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.message ?? 'The site assistant is temporarily unavailable.');
+
+            addMessage('assistant', result.answer);
+            status.textContent = '';
+        } catch (error) {
+            addMessage('assistant', error.message || 'The site assistant is temporarily unavailable. Please use the Contact page.');
+            status.textContent = '';
+        } finally {
+            send.disabled = false;
+            input.focus();
+        }
+    });
+});

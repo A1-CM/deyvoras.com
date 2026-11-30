@@ -2,20 +2,23 @@
 
 use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ContractController;
 use App\Http\Controllers\ContractWorkspaceController;
-use App\Http\Controllers\ContactController;
-use App\Http\Controllers\SandboxCheckoutController;
-use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\SandboxCheckoutController;
+use App\Http\Controllers\SiteAssistantController;
 use App\Http\Controllers\TeamController;
+use App\Http\Controllers\WorkspaceAssistantController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'site.home')->name('home');
 Route::view('/product', 'site.product')->name('product');
 Route::get('/contact', [ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactController::class, 'send'])->middleware('throttle:5,1')->name('contact.send');
+Route::post('/assistant/chat', [SiteAssistantController::class, 'chat'])->middleware('throttle:site-assistant')->name('site.assistant.chat');
 Route::get('/checkout/complete', [SandboxCheckoutController::class, 'complete'])->name('checkout.complete');
 Route::post('/checkout/complete', [SandboxCheckoutController::class, 'confirm'])->middleware('throttle:10,1')->name('checkout.confirm');
 Route::get('/checkout/{plan}', [SandboxCheckoutController::class, 'show'])->name('checkout.show');
@@ -36,6 +39,7 @@ Route::post('/invite/{token}', [TeamController::class, 'accept'])->middleware('t
 
 Route::middleware('auth')->group(function () {
     Route::get('/workspace', DashboardController::class)->name('dashboard');
+    Route::post('/workspace/assistant/chat', [WorkspaceAssistantController::class, 'chat'])->middleware('throttle:workspace-assistant')->name('workspace.assistant.chat');
     Route::get('/reports', ReportController::class)->name('reports.index');
     Route::get('/activity', ActivityController::class)->name('activity.index');
     Route::middleware('can:manage-team')->group(function () {

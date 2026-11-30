@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)">
     <meta name="description" content="A clearer place for teams to organize agreements, review important terms, and keep commitments moving.">
     <link rel="canonical" href="https://deyvoras.com">
@@ -43,5 +44,6 @@
         </div>
         <div class="container footer-bottom"><span>© {{ date('Y') }} Deyvoras Digital Labs</span><span>Built for clarity. Reviewed by people.</span></div>
     </footer>
+    @if (config('services.groq.site_enabled')) @include('site.partials.assistant') @endif
 </body>
 </html>

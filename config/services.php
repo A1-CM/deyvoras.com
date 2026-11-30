@@ -46,4 +46,11 @@ return [
         'secret_key' => env('TURNSTILE_SECRET_KEY'),
     ],
 
+    'groq' => [
+        'enabled' => (bool) env('GROQ_ASSISTANT_ENABLED', false),
+        'site_enabled' => (bool) env('GROQ_SITE_ASSISTANT_ENABLED', env('GROQ_ASSISTANT_ENABLED', false)),
+        'api_key' => env('GROQ_API_KEY'),
+        'model' => env('GROQ_MODEL') ?: 'openai/gpt-oss-20b',
+    ],
+
 ];

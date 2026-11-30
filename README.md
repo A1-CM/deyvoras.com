@@ -21,6 +21,14 @@ Create a workspace through **Create workspace**. Owners can invite teammates wit
 
 The first release stores user-reviewed contract information. It does not extract terms automatically, provide legal advice, determine legal validity, or integrate external legal systems. Entered clause details and summaries should be verified against the source agreement.
 
+## Workspace dashboard and Groq assistant
+
+The workspace dashboard prioritizes overdue or next-week obligations, agreements awaiting review, and renewal notice dates. It also shows obligations assigned to the signed-in user, a selectable 30/60/90-day renewal view, expiry and calculated notice dates, and recent workspace activity. Notice dates are calculated from the recorded expiry date and notice period; confirm them against the executed agreement.
+
+The optional read-only “Ask Deyvoras” assistant is available throughout the signed-in workspace when `GROQ_ASSISTANT_ENABLED=true` and `GROQ_API_KEY` is configured. The default model is `openai/gpt-oss-20b`; set `GROQ_MODEL` to override it with another supported production model. It sends the question and matching structured records (contract details, saved summaries, clause records, and obligations) to Groq’s Chat Completions API. It does not send uploaded source files, change workspace data, or save conversation history in the application database. The UI discloses this data transfer and links answers to the records used. Groq’s inference data is not retained by default, although its documentation notes that reliability or abuse investigations can temporarily include inputs and outputs for up to 30 days; configure Zero Data Retention in Groq Data Controls if required by your policy. Do not enable the assistant until the organization has approved this processing and updated its privacy notice as needed.
+
+The public marketing-site assistant is separate from workspace chat. Enable it with `GROQ_SITE_ASSISTANT_ENABLED=true` and `GROQ_API_KEY`; it defaults to the same configurable production model. If the site-specific flag is omitted, it follows `GROQ_ASSISTANT_ENABLED`. The public assistant can only answer from curated published product facts, sends only the current visitor question and that public context to Groq, does not access workspace records, and does not persist conversation history. It is limited to five requests per minute per visitor IP. The widget tells visitors not to share confidential contract or account details. Review the provider’s data controls and the site privacy notice before enabling either assistant.
+
 ## Product landing page
 
 The landing page introduces Deyvoras, its agreement workflow, product features, illustrative team perspectives, current and proposed pricing, and frequently asked questions. Testimonials are clearly identified as illustrative until verified customer quotes are available. The current workspace is free; Team and Business are proposed plans.
