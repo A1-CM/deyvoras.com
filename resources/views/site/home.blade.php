@@ -12,11 +12,9 @@
             <div class="hero-actions"><a class="button" href="{{ route('register') }}">Create your workspace <span aria-hidden="true">→</span></a><a class="text-link" href="#features">Take a closer look <span aria-hidden="true">↓</span></a></div>
             <div class="hero-footnote"><span class="footnote-number">01</span><span>Private by organization.<br>Reviewed by your people.</span></div>
         </div>
-        <div class="hero-art" aria-label="Illustration of organized agreements and review notes">
-            <div class="art-grid"></div><div class="art-orbit art-orbit-large"></div><div class="art-orbit art-orbit-small"></div>
-            <div class="art-stamp">THE<br>AGREEMENT<br>DESK</div>
-            <div class="paper-stack"><div class="paper-sheet paper-back"><span class="paper-cap">SERVICE AGREEMENT</span><i></i><i></i><i class="short-line"></i><b>04.02</b></div><div class="paper-sheet paper-front"><span class="paper-cap">REVIEW NOTE  /  014</span><strong>Renewal terms</strong><i></i><i></i><i></i><span class="paper-check">✓ VERIFIED BY YOUR TEAM</span></div></div>
-            <div class="art-side-label">FILES · TERMS · FOLLOW-THROUGH</div><span class="art-index">D—01</span>
+        <div class="hero-art hero-art-photo">
+            <img class="hero-art-image" src="{{ asset('images/hero-agreements.png') }}" alt="A contract agreement represented as connected review and follow-through work" fetchpriority="high">
+            <span class="hero-photo-caption">AGREEMENT WORK, IN CLEAR VIEW <span>01 / 03</span></span>
         </div>
     </div>
     <div class="container hero-ribbon"><span>AGREEMENT WORK, CONNECTED</span><div><b>01</b> ORGANIZE <i>—</i> <b>02</b> REVIEW <i>—</i> <b>03</b> FOLLOW THROUGH</div><span>BUILT FOR TEAMS THAT CARE ABOUT THE DETAILS</span></div>
@@ -25,9 +23,9 @@
 <section class="section home-about" id="about">
     <div class="container about-grid">
         <div class="about-visual">
+            <img class="about-visual-image" src="{{ asset('images/about-team.svg') }}" alt="A team member reviewing agreement work at a laptop" loading="lazy">
             <div class="visual-corner visual-corner-top">FIELD NOTES <span>01 / 04</span></div>
-            <div class="about-visual-lines"><span></span><span></span><span></span><span></span><span></span></div>
-            <div class="about-quote-mark">“</div><p class="about-visual-caption">LESS HUNTING.<br>MORE KNOWING.</p>
+            <div class="about-visual-shade"></div><div class="about-quote-mark">“</div><p class="about-visual-caption">LESS HUNTING.<br>MORE KNOWING.</p>
             <div class="visual-corner visual-corner-bottom"><span>THE DEYVORAS APPROACH</span><span>EST. 2024</span></div>
         </div>
         <div class="about-copy"><p class="eyebrow">ABOUT DEYVORAS</p><h2>Make the important details easier to <em>carry forward.</em></h2><p>Agreements are part of everyday work, but their details often end up scattered across files, inboxes, and spreadsheets. Deyvoras is being built to give those details a clear home and the people responsible for them a practical way to stay connected.</p><p>We believe useful contract work should stay understandable: the original document nearby, recorded information visible, and review decisions made by people.</p><a class="text-link" href="#approach">The way we work <span aria-hidden="true">→</span></a></div>

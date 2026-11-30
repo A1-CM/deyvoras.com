@@ -4,18 +4,18 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#fffcf7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#171411" media="(prefers-color-scheme: dark)">
     <meta name="description" content="A clearer place for teams to organize agreements, review important terms, and keep commitments moving.">
     <link rel="canonical" href="https://deyvoras.com">
     <title>@yield('title', 'Contract intelligence, made clear') · Deyvoras</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23000'/%3E%3Cpath d='M12 9h8c8 0 13 4 13 11s-5 11-13 11h-8V9Zm7 17c4 0 7-2 7-6s-3-6-7-6h-1v12h1Z' fill='white'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/favicon.svg') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="marketing-body">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
         <div class="container header-inner">
-            <a class="brand" href="{{ route('home') }}" aria-label="Deyvoras home"><span class="brand-mark">D</span><span>Deyvoras</span></a>
+            <a class="brand" href="{{ route('home') }}" aria-label="Deyvoras home"><img class="brand-mark-image" src="{{ asset('images/logo.svg') }}" alt=""><span>Deyvoras</span></a>
             <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
             <nav class="site-nav" id="site-nav" aria-label="Main navigation">
                 <a href="{{ route('home') }}#about">About</a>
@@ -37,7 +37,7 @@
 
     <footer class="site-footer">
         <div class="container footer-top">
-            <div class="footer-brand"><a class="brand" href="{{ route('home') }}"><span class="brand-mark">D</span><span>Deyvoras</span></a><p>Make every agreement easier to find, review, and follow through.</p><div class="footer-socials"><span class="eyebrow">Follow Deyvoras</span><div class="footer-social-links"><a href="https://medium.com/@deyvoras_digital_labs" target="_blank" rel="noopener noreferrer">Medium</a><a href="https://www.facebook.com/Deyvoras/" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.youtube.com/@DeyvorasDigitalLabs" target="_blank" rel="noopener noreferrer">YouTube</a></div></div></div>
+            <div class="footer-brand"><a class="brand" href="{{ route('home') }}"><img class="brand-mark-image" src="{{ asset('images/logo.svg') }}" alt=""><span>Deyvoras</span></a><p>Make every agreement easier to find, review, and follow through.</p><div class="footer-socials"><span class="eyebrow">Follow Deyvoras</span><div class="footer-social-links"><a href="https://medium.com/@deyvoras_digital_labs" target="_blank" rel="noopener noreferrer">Medium</a><a href="https://www.facebook.com/Deyvoras/" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.youtube.com/@DeyvorasDigitalLabs" target="_blank" rel="noopener noreferrer">YouTube</a></div></div></div>
             <div class="footer-column"><span class="eyebrow">Explore</span><a href="{{ route('product') }}">Product</a><a href="{{ route('home') }}#about">About</a><a href="{{ route('home') }}#features">Features</a><a href="{{ route('home') }}#workflow">How it works</a><a href="{{ route('home') }}#plans">Plans</a><a href="{{ route('home') }}#faq">FAQ</a></div>
             <div class="footer-column"><span class="eyebrow">Get started</span><a href="{{ route('register') }}">Create a workspace</a><a href="{{ route('login') }}">Sign in</a><a href="{{ route('contact') }}">Contact us</a><a href="mailto:support@deyvoras.com">support@deyvoras.com</a></div>
             <div class="footer-column"><span class="eyebrow">Legal & privacy</span><a href="{{ route('terms') }}">Terms of service</a><a href="{{ route('privacy') }}">Privacy policy</a><button class="cookie-settings-link" type="button" data-cookie-settings>Cookie settings</button></div>
