@@ -205,6 +205,10 @@ h1, h2, h3 { color: var(--text); }
 .site-footer { padding: 52px 0 20px; border-top: 1px solid var(--line); }
 .footer-top { display: grid; grid-template-columns: 1.45fr .7fr .8fr 1.1fr; gap: 40px; padding-bottom: 48px; }
 .footer-brand p { max-width: 250px; margin: 14px 0 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.footer-socials { display: flex; align-items: flex-start; flex-direction: column; gap: 9px; margin-top: 17px; }
+.footer-socials > .eyebrow { color: var(--text); font-size: 10px; }
+.footer-social-links { display: flex; flex-wrap: wrap; gap: 8px 13px; color: var(--muted); font-size: 12px; }
+.footer-company-profiles-title { margin-top: 9px; }
 .footer-column { display: flex; align-items: flex-start; flex-direction: column; gap: 9px; color: var(--muted); font-size: 10px; }
 .footer-column .eyebrow { margin-bottom: 4px; color: var(--text); font-size: 8px; }
 .footer-company { line-height: 1.6; }

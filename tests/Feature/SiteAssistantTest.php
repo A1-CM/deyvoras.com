@@ -16,7 +16,15 @@ class SiteAssistantTest extends TestCase
     {
         config(['services.groq.site_enabled' => true]);
 
-        $this->get(route('home'))->assertOk()->assertSee('Ask Deyvoras');
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Ask Deyvoras')
+            ->assertSee('href="https://www.f6s.com/deyvoras"', false)
+            ->assertSee('href="https://www.crunchbase.com/organization/deyvoras"', false)
+            ->assertSee('href="https://www.linkedin.com/company/deyvoras/"', false)
+            ->assertSee('href="https://medium.com/@deyvoras_digital_labs"', false)
+            ->assertSee('href="https://www.facebook.com/Deyvoras/"', false)
+            ->assertSee('href="https://www.youtube.com/@DeyvorasDigitalLabs"', false);
         $this->get(route('contact'))->assertOk()->assertSee('Ask Deyvoras');
     }
 
