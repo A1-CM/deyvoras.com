@@ -16,6 +16,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'site.home')->name('home');
 Route::view('/product', 'site.product')->name('product');
+Route::view('/terms', 'site.terms')->name('terms');
+Route::view('/privacy', 'site.privacy')->name('privacy');
 Route::get('/contact', [ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactController::class, 'send'])->middleware('throttle:5,1')->name('contact.send');
 Route::post('/assistant/chat', [SiteAssistantController::class, 'chat'])->middleware('throttle:site-assistant')->name('site.assistant.chat');

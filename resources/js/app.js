@@ -19,6 +19,34 @@ document.querySelectorAll('.menu-toggle[aria-controls="site-nav"]').forEach((but
     });
 });
 
+const cookiePanel = document.querySelector('[data-cookie-consent]');
+if (cookiePanel) {
+    const preferenceKey = 'deyvoras-cookie-choice-v1';
+    const choiceButtons = cookiePanel.querySelectorAll('[data-cookie-choice]');
+    const settingsButtons = document.querySelectorAll('[data-cookie-settings]');
+    const showCookiePanel = () => {
+        cookiePanel.hidden = false;
+        cookiePanel.querySelector('[data-cookie-choice="essential"]')?.focus();
+    };
+
+    try {
+        if (!window.localStorage.getItem(preferenceKey)) cookiePanel.hidden = false;
+    } catch {
+        cookiePanel.hidden = false;
+    }
+
+    choiceButtons.forEach((button) => button.addEventListener('click', () => {
+        try {
+            window.localStorage.setItem(preferenceKey, button.dataset.cookieChoice);
+        } catch {
+            // Keep the choice for this page view when browser storage is unavailable.
+        }
+        cookiePanel.hidden = true;
+    }));
+
+    settingsButtons.forEach((button) => button.addEventListener('click', showCookiePanel));
+}
+
 document.querySelectorAll('#site-nav a').forEach((link) => {
     link.addEventListener('click', closeMenus);
 });

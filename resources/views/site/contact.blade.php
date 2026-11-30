@@ -4,7 +4,11 @@
 
 @section('content')
 <section class="contact-page">
-    <div class="container contact-layout"><div class="contact-intro"><p class="eyebrow">CONTACT THE DEYVORAS TEAM</p><h1>Tell us what’s<br>on your <em>mind.</em></h1><p>Ask about the workspace, share feedback, or start a conversation about bringing Deyvoras to your team.</p><div class="contact-address"><span class="eyebrow">EMAIL</span><a href="mailto:support@deyvoras.com">support@deyvoras.com</a><small>Messages from this form go to our support team. Replies are routed to the email address you provide.</small></div><div class="contact-side-note"><span>01</span><p>We’ll use your details only to respond to your enquiry.</p></div></div>
+    <div class="container contact-layout"><div class="contact-intro"><p class="eyebrow">CONTACT THE DEYVORAS TEAM</p><h1>Tell us what’s<br>on your <em>mind.</em></h1><p>Ask about the workspace, share feedback, or start a conversation about bringing Deyvoras to your team.</p><div class="contact-address"><span class="eyebrow">EMAIL</span><a href="mailto:support@deyvoras.com">support@deyvoras.com</a><small>Messages from this form go to our support team. Replies are routed to the email address you provide.</small></div><div class="contact-company-details">
+            <span class="eyebrow">COMPANY DETAILS</span>
+            <section><h2>Deyvoras Digital Labs (Pvt) Ltd</h2><p>No. 37, Hospital Road<br>Jaffna 40000, Sri Lanka</p><a href="tel:+94210170264">+94 21 017 0264</a></section>
+            <section><h2>Deyvoras Digital Labs Inc.</h2><p>350 South Grand Avenue<br>Los Angeles, CA 90071, USA</p><a href="tel:+12130850264">+1 213 085 0264</a></section>
+        </div><div class="contact-side-note"><span>01</span><p>We’ll use your details only to respond to your enquiry.</p></div></div>
         <div class="contact-form-card"><div class="contact-form-heading"><span class="eyebrow">SEND A NOTE</span><span>01 — 05</span></div>
             @if (session('status'))<div class="form-alert form-success" role="status">{{ session('status') }}</div>@endif
             @if ($errors->any())<div class="form-alert" role="alert">{{ $errors->first() }}</div>@endif
