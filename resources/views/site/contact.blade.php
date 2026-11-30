@@ -17,7 +17,7 @@
                 <label>Your message<textarea name="message" rows="6" minlength="20" maxlength="6000" required>{{ old('message') }}</textarea><small>At least 20 characters.</small></label>
                 @if (config('services.turnstile.site_key'))<div class="cf-turnstile" data-sitekey="{{ config('services.turnstile.site_key') }}"></div>@endif
                 <button class="button" type="submit">Send to support <span>→</span></button>
-            </form><p class="contact-form-footnote">Sent from <strong>no-reply@deyvoras.com</strong> to support@deyvoras.com. The email includes your address as Reply-To.</p>
+            </form>
         </div></div>
 </section>
 @if (config('services.turnstile.site_key'))<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>@endif
