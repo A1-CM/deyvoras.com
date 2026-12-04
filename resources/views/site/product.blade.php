@@ -1,14 +1,13 @@
 @extends('layouts.marketing')
 
-@section('title', 'The Deyvoras product roadmap')
+@section('title', 'Accord by Deyvoras | Agreement Workspace')
 
 @section('content')
 <section class="product-hero">
-    <div class="container product-hero-grid"><div><p class="eyebrow product-status"><span></span> PRODUCT STATUS · CURRENT RELEASE</p><h1>Agreement work,<br>with a clearer <em>next.</em></h1><p>Deyvoras brings the source, the review, and the follow-through into one team workspace. Here’s what’s available now, what we’re shaping next, and where NVIDIA SDKs may fit.</p><div class="product-hero-actions"><a class="button" href="{{ route('register') }}">Create a workspace <span>→</span></a><a class="text-link" href="#current">See current status <span>↓</span></a></div></div>
-        <div class="product-hero-art"><img class="product-hero-art-image" src="{{ asset('images/product-workspace.webp') }}" alt="Preview of the Deyvoras contract workspace on a laptop" fetchpriority="high"><span class="product-art-label">CURRENT → NEXT → EXPLORE</span></div></div>
+    <div class="container product-hero-grid"><div><p class="eyebrow product-status"><span></span> ACCORD BY DEYVORAS · CURRENT RELEASE</p><h1>Agreement work,<br>with a clearer <em>next.</em></h1><p>Accord brings the source, the review, and the follow-through into one team workspace. Here’s what’s available now, what we’re shaping next, and where NVIDIA SDKs may fit.</p><div class="product-hero-actions"><a class="button" href="{{ route('register') }}">Create your Accord workspace <span>→</span></a><a class="text-link" href="#current">See current status <span>↓</span></a></div></div></div>
 </section>
 
-<section class="product-current section" id="current"><div class="container product-section-heading"><p class="eyebrow">01 / CURRENT STATUS</p><div><h2>Useful agreement work is available <em>today.</em></h2><p>The current release is a human-led workspace. Your team enters and reviews the information; Deyvoras keeps the records and next steps connected.</p></div></div>
+<section class="product-current section" id="current"><div class="container product-section-heading"><p class="eyebrow">01 / CURRENT STATUS</p><div><h2>Useful agreement work is available <em>today.</em></h2><p>The current Accord release is a human-led workspace. Your team enters and reviews the information; Accord keeps the records and next steps connected.</p></div></div>
     <div class="container product-status-grid">
         <article><span>01</span><h3>Organize the repository</h3><p>Create a private organization workspace, categorize contracts, search key details, and retain source document versions.</p><small>AVAILABLE NOW</small></article>
         <article><span>02</span><h3>Review against the source</h3><p>Record clauses and summaries, mark details checked by a person, and see review activity alongside the contract.</p><small>AVAILABLE NOW</small></article>
@@ -25,7 +24,7 @@
     <p class="roadmap-note">These are areas of product direction, not dated delivery commitments.</p>
 </div></div></section>
 
-<section class="product-nvidia section" id="nvidia"><div class="container nvidia-heading"><div><p class="eyebrow">03 / NVIDIA SDK EXPLORATION</p><h2>Where document intelligence <em>could go.</em></h2></div><p>We’re exploring how NVIDIA’s document and inference tooling could support future contract workflows. No NVIDIA SDK or model is currently integrated into Deyvoras.</p></div>
+<section class="product-nvidia section" id="nvidia"><div class="container nvidia-heading"><div><p class="eyebrow">03 / NVIDIA SDK EXPLORATION</p><h2>Where document intelligence <em>could go.</em></h2></div><p>We’re exploring how NVIDIA’s document and inference tooling could support future contract workflows. No NVIDIA SDK or model is currently integrated into Accord.</p></div>
     <div class="container nvidia-grid">
         <article><span class="nvidia-index">01</span><div class="nvidia-mark">NR</div><h3>NeMo Retriever</h3><p>Potential future direction: retrieval across agreement collections to help a reviewer find relevant source passages.</p><small>EXPLORATION · NOT INTEGRATED</small></article>
         <article><span class="nvidia-index">02</span><div class="nvidia-mark">NIM</div><h3>NVIDIA NIM</h3><p>Potential future direction: a managed inference path for document assistance, subject to product and privacy requirements.</p><small>EXPLORATION · NOT INTEGRATED</small></article>
