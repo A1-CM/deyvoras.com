@@ -6,11 +6,11 @@
     <a class="google-auth-button" href="{{ route('auth.google.redirect') }}"><i class="fa-brands fa-google" aria-hidden="true"></i>Continue with Google</a>
     <div class="auth-divider"><span>or create an account with email</span></div>
     <form method="POST" action="{{ route('register.store') }}" class="form-stack">@csrf
-        <label>Your name<input type="text" name="name" value="{{ old('name') }}" autocomplete="name" required autofocus placeholder="Alex Lee"></label>
-        <label>Organization name<input type="text" name="organization" value="{{ old('organization') }}" autocomplete="organization" required placeholder="Your company"></label>
-        <label>Work email<input type="email" name="email" value="{{ old('email') }}" autocomplete="email" required placeholder="you@company.com"></label>
-        <label>Password<input type="password" name="password" autocomplete="new-password" required minlength="10" placeholder="At least 10 characters"></label>
-        <label>Confirm password<input type="password" name="password_confirmation" autocomplete="new-password" required minlength="10" placeholder="Enter it again"></label>
+        <label>Your name<input type="text" name="name" value="{{ old('name') }}" autocomplete="name" required autofocus placeholder="Enter your name"></label>
+        <label>Organization name<input type="text" name="organization" value="{{ old('organization') }}" autocomplete="organization" required placeholder="Enter your organization name"></label>
+        <label>Work email<input type="email" name="email" value="{{ old('email') }}" autocomplete="email" required placeholder="Enter your email address"></label>
+        <label>Password<input type="password" name="password" autocomplete="new-password" required minlength="10" placeholder="Enter a password (10+ characters)"></label>
+        <label>Confirm password<input type="password" name="password_confirmation" autocomplete="new-password" required minlength="10" placeholder="Confirm your password"></label>
         <button class="button button-full" type="submit">Create workspace <span aria-hidden="true">→</span></button>
     </form><p class="auth-switch">Already have a workspace? <a href="{{ route('login') }}">Sign in</a></p></div><p class="auth-legal">Creating an account starts a private organization workspace. Invite and team-management controls are coming later.</p></div></section>
 @endsection

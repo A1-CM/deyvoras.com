@@ -80,6 +80,7 @@ p, h1, h2, h3 { margin-top: 0; }
 .header-inner { display: flex; height: 72px; align-items: center; justify-content: space-between; }
 .site-nav { display: flex; align-items: center; gap: 34px; color: #d6cec6; font-size: 12px; font-weight: 550; }
 .site-nav > a:hover { color: #f2a04a; }
+.site-nav > a:not(.button)[aria-current="page"], .site-nav > a:not(.button)[aria-current="location"] { color: #f2a04a; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; }
 .site-nav .button { border-color: #f2a04a; background: #f2a04a; color: #171411; }
 .site-nav > a.button:hover,
 .site-nav > a.button:focus-visible { border-color: #ffc27d; background: #ffc27d; color: #171411; }
@@ -237,6 +238,7 @@ h1, h2, h3 { color: var(--text); }
 
 /* Authentication */
 .auth-section { display: grid; min-height: calc(100vh - 72px); grid-template-columns: 1fr 1fr; }
+.auth-section.auth-standalone { min-height: 100vh; }
 .auth-aside { display: flex; min-height: 670px; justify-content: center; flex-direction: column; padding: 80px max(54px, calc((100vw - 1180px) / 2)); padding-right: 70px; background: var(--inverse); color: var(--inverse-text); }
 .auth-aside .eyebrow { color: color-mix(in srgb, var(--inverse-text) 64%, transparent); }
 .auth-aside h1 { margin: 20px 0 16px; color: var(--inverse-text); font-family: var(--font-display); font-size: clamp(52px, 5.5vw, 72px); font-weight: 400; letter-spacing: -.06em; line-height: 1; }
@@ -263,7 +265,7 @@ input::placeholder, textarea::placeholder { color: var(--subtle); }
 
 /* Workspace */
 .workspace-body { min-height: 100vh; background: var(--surface); }
-.workspace-sidebar { position: fixed; z-index: 30; top: 0; bottom: 0; left: 0; display: flex; width: 242px; flex-direction: column; padding: 23px 15px 12px; border-right: 1px solid var(--line); background: var(--bg); }
+.workspace-sidebar { position: fixed; z-index: 30; top: 0; bottom: 0; left: 0; display: flex; width: 242px; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; padding: 23px 15px 12px; border-right: 1px solid var(--line); background: var(--bg); }
 .workspace-brand { gap: 9px; padding: 0 5px; }
 .workspace-org { display: flex; align-items: center; gap: 9px; margin: 28px 0 22px; padding: 10px 8px; border: 1px solid var(--line); border-radius: 4px; }
 .org-avatar, .user-avatar, .avatar-link { display: grid; flex: 0 0 30px; width: 30px; height: 30px; place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--surface); font-family: var(--font-display); font-size: 13px; }
@@ -293,6 +295,8 @@ input::placeholder, textarea::placeholder { color: var(--subtle); }
 .account-info b { font-size: 10px; }
 .account-info small { color: var(--muted); font-size: 9px; }
 .icon-button { width: 25px; height: 25px; border: 0; color: var(--muted); }
+.signout-button { display: flex; width: 100%; min-height: 35px; align-items: center; gap: 9px; margin-top: 10px; padding: 0 9px; border: 1px solid var(--line); border-radius: 3px; background: transparent; color: var(--muted); font-size: 11px; text-align: left; }
+.signout-button:hover, .signout-button:focus-visible { border-color: var(--line-strong); background: var(--surface); color: var(--text); }
 .workspace-main { min-height: 100vh; margin-left: 242px; }
 .workspace-topbar { position: sticky; z-index: 20; top: 0; display: flex; height: 58px; align-items: center; justify-content: space-between; padding: 0 38px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(16px); }
 .breadcrumb { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 10px; }
@@ -637,17 +641,17 @@ input::placeholder, textarea::placeholder { color: var(--subtle); }
 .section-heading-row > p, .pricing-heading > p, .testimonial-heading > p { max-width: 400px; margin: 0 0 5px; color: var(--muted); font-size: 13px; line-height: 1.8; }
 .feature-mosaic { display: grid; grid-template-columns: 1.08fr .92fr; grid-template-rows: 1fr 1fr; gap: 14px; }
 .mosaic-card { position: relative; min-height: 340px; padding: 25px 27px; overflow: hidden; border: 1px solid var(--line); background: var(--bg); }
-.mosaic-main { grid-row: span 2; min-height: 694px; background: var(--inverse); color: var(--inverse-text); }
+.mosaic-main { display: flex; grid-row: span 2; min-height: 694px; flex-direction: column; padding-bottom: 82px; background: var(--inverse); color: var(--inverse-text); }
 .feature-index { color: var(--muted); font-size: 8px; font-weight: 700; letter-spacing: .13em; }.feature-index i { padding: 0 5px; font-style: normal; }
 .mosaic-main .feature-index { color: color-mix(in srgb, var(--inverse-text) 64%, transparent); }
 .mosaic-card h3 { position: relative; z-index: 1; margin: 0 0 9px; font-size: 28px; font-weight: 500; letter-spacing: -.065em; }
 .mosaic-card p { position: relative; z-index: 1; max-width: 390px; margin-bottom: 0; color: var(--muted); font-size: 11px; line-height: 1.75; }
-.mosaic-main h3 { max-width: 360px; margin-top: 216px; color: var(--inverse-text); font-size: 38px; }
-.mosaic-main p { max-width: 380px; color: color-mix(in srgb, var(--inverse-text) 68%, transparent); }
+.mosaic-main h3 { max-width: 360px; margin-top: 0; color: var(--inverse-text); font-size: 38px; }
+body.marketing-body main .mosaic-main > p { max-width: 380px; color: color-mix(in srgb, var(--inverse-text) 78%, transparent); font-size: 16px; line-height: 1.7; }
 .mosaic-link { position: absolute; right: 27px; bottom: 24px; left: 27px; display: flex; justify-content: space-between; padding-top: 13px; border-top: 1px solid color-mix(in srgb, var(--inverse-text) 25%, transparent); font-size: 10px; font-weight: 650; }
 .mosaic-link span { font-size: 16px; }
-.mosaic-art { position: absolute; top: 99px; left: 50%; display: grid; width: 315px; height: 315px; place-items: center; transform: translateX(-50%); }
-.repository-art { width: calc(100% - 54px); border: 1px solid color-mix(in srgb, var(--inverse-text) 24%, transparent); background: #11100f; }
+.mosaic-art { position: relative; top: auto; left: auto; display: grid; width: min(100%, 430px); height: clamp(210px, 30vw, 315px); flex: 0 0 auto; place-items: center; margin: 22px auto 24px; }
+.repository-art { width: min(100%, 430px); border: 1px solid color-mix(in srgb, var(--inverse-text) 24%, transparent); background: #11100f; }
 .repository-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .repository-art::after { position: absolute; inset: 45% 0 0; background: linear-gradient(0deg, rgb(12 11 10 / 76%), transparent); content: ""; pointer-events: none; }
 .archive-ring { position: absolute; width: 290px; height: 290px; border: 1px solid color-mix(in srgb, var(--inverse-text) 32%, transparent); border-radius: 50%; }
@@ -659,7 +663,7 @@ input::placeholder, textarea::placeholder { color: var(--subtle); }
 .review-rule { width: 100%; height: 1px; background: var(--line-strong); }.review-rule.short { width: 65%; }
 .review-highlight { position: absolute; right: -27px; bottom: 8px; padding: 7px 9px; background: var(--surface-2); font-size: 7px; font-weight: 700; letter-spacing: .1em; }
 .mosaic-review h3, .mosaic-dates h3 { font-size: 23px; }
-.date-art { position: absolute; top: 58px; right: 28px; display: flex; width: 158px; height: 124px; align-items: flex-start; justify-content: space-between; padding: 14px; border: 1px solid var(--line); background: var(--surface); transform: rotate(-4deg); }
+.date-art { position: relative; top: auto; right: auto; display: flex; width: 158px; height: 124px; flex: 0 0 auto; align-items: flex-start; justify-content: space-between; margin: 20px 0 22px auto; padding: 14px; border: 1px solid var(--line); background: var(--surface); transform: rotate(-4deg); }
 .date-art small, .date-art strong, .date-art span { display: block; }.date-art small { font-size: 6px; font-weight: 700; letter-spacing: .1em; }.date-art strong { margin: 3px 0; font-size: 43px; font-weight: 500; letter-spacing: -.09em; line-height: 1; }.date-art span { color: var(--muted); font-size: 6px; font-weight: 650; }.date-art > i { color: var(--muted); font-size: 7px; font-style: normal; }
 .workflow-section { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .workflow-heading { display: flex; align-items: end; justify-content: space-between; gap: 70px; margin-bottom: 55px; }
@@ -901,7 +905,6 @@ body.workspace-body .report-window, body.workspace-body .report-window select { 
     .about-grid, .approach-grid { gap: 6%; }
     .feature-mosaic { gap: 10px; }
     .mosaic-main { min-height: 670px; }
-    .mosaic-art { transform: translateX(-50%) scale(.88); }
     .site-nav { gap: 18px; }
     .hero-grid { grid-template-columns: .85fr 1.15fr; gap: 25px; }
     .hero-copy h1 { font-size: 61px; }
@@ -939,8 +942,8 @@ body.workspace-body .report-window, body.workspace-body .report-window select { 
     .feature-mosaic { grid-template-columns: 1fr; grid-template-rows: auto; }
     .mosaic-main { grid-row: auto; min-height: 590px; }
     .mosaic-card { min-height: 325px; padding: 21px; }
-    .mosaic-main h3 { margin-top: 190px; font-size: 34px; }
-    .mosaic-art { top: 82px; transform: translateX(-50%) scale(.78); }
+    .mosaic-main { padding-bottom: 78px; }
+    .mosaic-main h3 { font-size: 34px; }
     .mosaic-link { right: 21px; left: 21px; }
     .workflow-heading { align-items: flex-start; flex-direction: column; gap: 16px; margin-bottom: 36px; }
     .workflow-steps { grid-template-columns: 1fr; gap: 31px; }
@@ -1083,8 +1086,7 @@ body.workspace-body .report-window, body.workspace-body .report-window select { 
     .hero-ribbon i { margin-inline: 3px; }
     .about-copy h2, .section-heading-row h2, .workflow-heading h2, .approach-copy h2, .testimonial-heading h2, .pricing-heading h2, .faq-intro h2 { font-size: 40px; }
     .mosaic-main { min-height: 555px; }
-    .mosaic-main h3 { margin-top: 172px; }
-    .date-art { right: 18px; transform: rotate(-4deg) scale(.82); transform-origin: top right; }
+    .date-art { transform: rotate(-4deg); }
     .review-art { margin-right: 4px; }
     .approach-orbit { transform: scale(.74); }
     .product-hero h1, .contact-intro h1 { font-size: 53px; }

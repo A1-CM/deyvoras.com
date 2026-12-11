@@ -51,6 +51,37 @@ document.querySelectorAll('#site-nav a').forEach((link) => {
     link.addEventListener('click', closeMenus);
 });
 
+const sectionLinks = [...document.querySelectorAll('#site-nav [data-nav-section]')];
+const setActiveSection = (sectionId) => {
+    sectionLinks.forEach((link) => {
+        if (link.dataset.navSection === sectionId) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+    });
+};
+
+if (sectionLinks.length) {
+    const sections = sectionLinks
+        .map((link) => document.getElementById(link.dataset.navSection))
+        .filter(Boolean);
+    const initialSection = window.location.hash.slice(1);
+    if (sections.some((section) => section.id === initialSection)) setActiveSection(initialSection);
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+        const current = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((first, second) => first.boundingClientRect.top - second.boundingClientRect.top)[0];
+        if (current) setActiveSection(current.target.id);
+    }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+    sections.forEach((section) => sectionObserver.observe(section));
+
+    sectionLinks.forEach((link) => link.addEventListener('click', () => setActiveSection(link.dataset.navSection)));
+}
+
+if (document.body.classList.contains('workspace-body')) {
+    window.history.scrollRestoration = 'manual';
+    window.addEventListener('pageshow', () => window.scrollTo(0, 0));
+}
+
 document.querySelectorAll('.workspace-menu-toggle').forEach((button) => {
     button.addEventListener('click', () => {
         const sidebar = document.querySelector('.workspace-sidebar');
