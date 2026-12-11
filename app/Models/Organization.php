@@ -14,6 +14,11 @@ class Organization extends Model
         return $this->hasMany(User::class);
     }
 
+    public function stripeSubscriptions(): HasMany
+    {
+        return $this->hasMany(StripeSubscription::class);
+    }
+
     public function contracts(): HasMany
     {
         return $this->hasMany(Contract::class);

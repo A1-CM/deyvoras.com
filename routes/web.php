@@ -8,7 +8,7 @@ use App\Http\Controllers\ContractWorkspaceController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoogleAuthController;
 use App\Http\Controllers\ReportController;
-use App\Http\Controllers\SandboxCheckoutController;
+use App\Http\Controllers\StripeCheckoutController;
 use App\Http\Controllers\SiteAssistantController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\WorkspaceAssistantController;
@@ -21,9 +21,12 @@ Route::view('/privacy', 'site.privacy')->name('privacy');
 Route::get('/contact', [ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactController::class, 'send'])->middleware('throttle:5,1')->name('contact.send');
 Route::post('/assistant/chat', [SiteAssistantController::class, 'chat'])->middleware('throttle:site-assistant')->name('site.assistant.chat');
-Route::get('/checkout/complete', [SandboxCheckoutController::class, 'complete'])->name('checkout.complete');
-Route::post('/checkout/complete', [SandboxCheckoutController::class, 'confirm'])->middleware('throttle:10,1')->name('checkout.confirm');
-Route::get('/checkout/{plan}', [SandboxCheckoutController::class, 'show'])->name('checkout.show');
+Route::get('/checkout/complete', [StripeCheckoutController::class, 'complete'])->name('checkout.complete');
+Route::post('/stripe/webhook', [StripeCheckoutController::class, 'webhook'])->name('stripe.webhook');
+Route::middleware('auth')->group(function () {
+    Route::post('/checkout/complete', [StripeCheckoutController::class, 'create'])->middleware('throttle:10,1')->name('checkout.confirm');
+    Route::get('/checkout/{plan}', [StripeCheckoutController::class, 'show'])->name('checkout.show');
+});
 
 Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirect'])->middleware('throttle:10,1')->name('auth.google.redirect');
 Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
