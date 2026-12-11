@@ -821,7 +821,7 @@ body.workspace-body .category-name { font-size: 13px; }
 body.workspace-body .category-name b { font-size: 13px; }
 body.workspace-body .report-window, body.workspace-body .report-window select { font-size: 13px; }
 
-/* A clearly labeled checkout preview with no payment collection. */
+/* Checkout form and payment status. */
 .checkout-page { min-height: 70vh; padding: 80px 0 100px; background: var(--surface); }
 .checkout-layout { display: grid; grid-template-columns: .9fr 1.1fr; align-items: start; gap: 9%; }
 .checkout-copy { padding-top: 38px; }
@@ -830,20 +830,20 @@ body.workspace-body .report-window, body.workspace-body .report-window select { 
 .checkout-copy > p:not(.eyebrow) { max-width: 410px; margin-bottom: 24px; color: var(--muted); font-size: 16px; line-height: 1.75; }
 .checkout-card, .checkout-complete-card { padding: 30px; border: 1px solid var(--line-strong); background: var(--bg); }
 .checkout-card-heading { display: flex; align-items: center; justify-content: space-between; padding-bottom: 17px; border-bottom: 1px solid var(--line); }
-.checkout-sandbox-badge { padding: 7px 9px; border: 1px solid var(--line-strong); color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+.checkout-payment-status { padding: 7px 9px; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); background: var(--accent-soft); color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .08em; }
 .checkout-plan-summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--line); }
 .checkout-plan-summary h2 { margin: 0 0 3px; font-size: 24px; }
 .checkout-plan-summary p { margin: 0; color: var(--muted); font-size: 14px; }
 .checkout-plan-summary > strong { flex: 0 0 auto; font-size: 30px; font-weight: 500; letter-spacing: -.06em; }
 .checkout-plan-summary > strong small { color: var(--muted); font-size: 13px; font-weight: 400; letter-spacing: 0; }
-.checkout-sandbox-note { margin: 22px 0; padding: 17px; border: 1px solid var(--line); background: var(--surface); }
-.checkout-sandbox-note p { margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.checkout-payment-note { margin: 22px 0; padding: 17px; border: 1px solid var(--line); background: var(--surface); }
+.checkout-payment-note p { margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
 .checkout-form { display: grid; gap: 16px; }
 .checkout-form label { display: grid; gap: 7px; font-size: 14px; font-weight: 600; }
 .checkout-form input { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line-strong); background: var(--bg); font-size: 15px; }
 .checkout-card-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .checkout-form .field-error { color: #b42318; font-size: 12px; font-weight: 500; }
-.checkout-disclaimer { margin: 16px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.checkout-disclosure { margin: 16px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .google-auth-button { display: flex; min-height: 48px; align-items: center; justify-content: center; gap: 11px; border: 1px solid var(--line-strong); border-radius: 5px; background: var(--bg); font-size: 14px; font-weight: 600; }
 .google-auth-button:hover { background: var(--surface); }
 .google-auth-button .fa-google { color: #4285f4; font-size: 17px; }

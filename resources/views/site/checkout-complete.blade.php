@@ -1,20 +1,20 @@
 @extends('layouts.marketing')
 
-@section('title', 'Sandbox checkout complete')
+@section('title', 'Plan selection | Accord by Deyvoras')
 
 @section('content')
 <section class="checkout-page checkout-complete-page">
     <div class="container checkout-complete-card">
         <span class="checkout-success-mark" aria-hidden="true">✓</span>
-        <p class="eyebrow">SANDBOX CHECKOUT COMPLETE</p>
+        <p class="eyebrow">PLAN SELECTION</p>
         @if ($checkout)
-            <h1>Thanks, {{ $checkout['name'] }}.</h1>
-            <p>Your selection is <strong>{{ $checkout['plan'] }}</strong>, billed {{ $checkout['billing'] }} at <strong>${{ number_format($checkout['amount']) }} / {{ $checkout['billing'] === 'yearly' ? 'year' : 'month' }}</strong>.</p>
+            <h1>Your selection is ready, {{ $checkout['name'] }}.</h1>
+            <p>You selected <strong>{{ $checkout['plan'] }}</strong> at <strong>${{ number_format($checkout['amount']) }} / {{ $checkout['billing'] === 'yearly' ? 'year' : 'month' }}</strong>.</p>
         @else
-            <h1>Sandbox complete.</h1>
-            <p>This checkout flow does not create a subscription or take payment.</p>
+            <h1>Review a plan to continue.</h1>
+            <p>No plan selection was received.</p>
         @endif
-        <p class="checkout-disclaimer">No payment was processed, no subscription was created, and no card details were sent or saved.</p>
+        <p class="checkout-disclosure">Payment processing is not active yet, so no subscription has been started.</p>
         <a class="button" href="{{ route('home') }}#plans">Back to plans <span aria-hidden="true">→</span></a>
     </div>
 </section>

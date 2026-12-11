@@ -144,7 +144,7 @@ document.querySelectorAll('[data-billing-switch]').forEach((billingSwitch) => {
     buttons.forEach((button) => button.addEventListener('click', () => setPeriod(button.dataset.billingPeriod)));
 });
 
-document.querySelectorAll('[data-sandbox-checkout]').forEach((form) => {
+document.querySelectorAll('[data-checkout-form]').forEach((form) => {
     const numberInput = form.querySelector('[data-card-number]');
     const expiryInput = form.querySelector('[data-card-expiry]');
     const cvcInput = form.querySelector('[data-card-cvc]');
