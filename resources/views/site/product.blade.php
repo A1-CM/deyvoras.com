@@ -4,7 +4,7 @@
 
 @section('content')
 <section class="product-hero">
-    <div class="container product-hero-grid"><div><p class="eyebrow product-status"><span></span> ACCORD BY DEYVORAS · CURRENT RELEASE</p><h1>Agreement work,<br>with a clearer <em>next.</em></h1><p>Accord brings the source, the review, and the follow-through into one team workspace. Here’s what’s available now, what we’re shaping next, and where NVIDIA SDKs may fit.</p><div class="product-hero-actions"><a class="button" href="{{ route('register') }}">Create your Accord workspace <span>→</span></a><a class="text-link" href="#current">See current status <span>↓</span></a></div></div></div>
+    <div class="container product-hero-grid"><div><p class="eyebrow product-status"><span></span> ACCORD BY DEYVORAS · CURRENT RELEASE</p><h1>Agreement work,<br>with a clearer <em>next.</em></h1><p>Accord brings the source, the review, and the follow-through into one team workspace. Here’s what’s available now, what we’re shaping next, and where NVIDIA SDKs may fit.</p><div class="product-hero-actions"><a class="button" href="{{ route('register') }}" target="_blank" rel="noopener noreferrer">Create your Accord workspace <span>→</span></a><a class="text-link" href="#current">See current status <span>↓</span></a></div></div></div>
 </section>
 
 <section class="product-current section" id="current"><div class="container product-section-heading"><p class="eyebrow">01 / CURRENT STATUS</p><div><h2>Useful agreement work is available <em>today.</em></h2><p>The current Accord release is a human-led workspace. Your team enters and reviews the information; Accord keeps the records and next steps connected.</p></div></div>
