@@ -641,13 +641,14 @@ input::placeholder, textarea::placeholder { color: var(--subtle); }
 .section-heading-row > p, .pricing-heading > p, .testimonial-heading > p { max-width: 400px; margin: 0 0 5px; color: var(--muted); font-size: 13px; line-height: 1.8; }
 .feature-mosaic { display: grid; grid-template-columns: 1.08fr .92fr; grid-template-rows: 1fr 1fr; gap: 14px; }
 .mosaic-card { position: relative; min-height: 340px; padding: 25px 27px; overflow: hidden; border: 1px solid var(--line); background: var(--bg); }
-.mosaic-main { display: flex; grid-row: span 2; min-height: 694px; flex-direction: column; padding-bottom: 82px; background: var(--inverse); color: var(--inverse-text); }
+.mosaic-main { display: flex; grid-row: span 2; min-height: 694px; flex-direction: column; padding-bottom: 82px; background: #191613; color: #fff; }
 .feature-index { color: var(--muted); font-size: 8px; font-weight: 700; letter-spacing: .13em; }.feature-index i { padding: 0 5px; font-style: normal; }
-.mosaic-main .feature-index { color: color-mix(in srgb, var(--inverse-text) 64%, transparent); }
+.mosaic-main .feature-index { color: #fff; }
 .mosaic-card h3 { position: relative; z-index: 1; margin: 0 0 9px; font-size: 28px; font-weight: 500; letter-spacing: -.065em; }
 .mosaic-card p { position: relative; z-index: 1; max-width: 390px; margin-bottom: 0; color: var(--muted); font-size: 11px; line-height: 1.75; }
-.mosaic-main h3 { max-width: 360px; margin-top: 0; color: var(--inverse-text); font-size: 38px; }
-body.marketing-body main .mosaic-main > p { max-width: 380px; color: color-mix(in srgb, var(--inverse-text) 78%, transparent); font-size: 16px; line-height: 1.7; }
+.mosaic-main h3 { max-width: 360px; margin-top: 0; color: #fff; font-size: 38px; }
+body.marketing-body main .mosaic-main > p { max-width: 380px; color: #fff; font-size: 16px; line-height: 1.7; }
+.mosaic-main .mosaic-link { color: #fff; border-top: 1px solid rgb(255 255 255 / 25%); }
 .mosaic-link { position: absolute; right: 27px; bottom: 24px; left: 27px; display: flex; justify-content: space-between; padding-top: 13px; border-top: 1px solid color-mix(in srgb, var(--inverse-text) 25%, transparent); font-size: 10px; font-weight: 650; }
 .mosaic-link span { font-size: 16px; }
 .mosaic-art { position: relative; top: auto; left: auto; display: grid; width: min(100%, 430px); height: clamp(210px, 30vw, 315px); flex: 0 0 auto; place-items: center; margin: 22px auto 24px; }
