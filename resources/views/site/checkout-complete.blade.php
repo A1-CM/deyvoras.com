@@ -1,6 +1,6 @@
 @extends('layouts.marketing')
 
-@section('title', 'Plan selection | Accord by Deyvoras')
+@section('title', 'Plan selection | DeyvoraSync by Deyvoras')
 
 @section('content')
 <section class="checkout-page checkout-complete-page">

@@ -1,12 +1,12 @@
 @extends('layouts.marketing')
 
-@section('title', 'Checkout | Accord by Deyvoras')
+@section('title', 'Checkout | DeyvoraSync by Deyvoras')
 
 @section('content')
 <section class="checkout-page">
     <div class="container checkout-layout">
         <div class="checkout-copy">
-            <p class="eyebrow">ACCORD CHECKOUT · SECURE PAYMENT</p>
+            <p class="eyebrow">DEYVORASYNC CHECKOUT · SECURE PAYMENT</p>
             <h1>Review your<br><em>workspace plan.</em></h1>
             <p>Review your selection, then continue to Stripe's secure checkout.</p>
             <a class="text-link" href="{{ route('home') }}#plans">← Back to plans</a>

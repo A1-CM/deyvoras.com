@@ -29,7 +29,7 @@
                 @else
                     <a href="{{ route('login') }}">Sign in</a>
                 @endauth
-                <a class="button button-small" href="{{ route('product') }}" @if (request()->routeIs('product')) aria-current="page" @endif>Accord <span aria-hidden="true">→</span></a>
+                <a class="button button-small" href="{{ route('product') }}" @if (request()->routeIs('product')) aria-current="page" @endif>Explore product <span aria-hidden="true">→</span></a>
             </nav>
         </div>
     </header>

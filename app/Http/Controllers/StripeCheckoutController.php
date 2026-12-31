@@ -66,7 +66,7 @@ class StripeCheckoutController extends Controller
                 'billing_address_collection' => 'auto',
                 'line_items[0][price_data][currency]' => 'usd',
                 'line_items[0][price_data][unit_amount]' => $amount * 100,
-                'line_items[0][price_data][product_data][name]' => 'Accord '.$plan['name'].' workspace',
+                'line_items[0][price_data][product_data][name]' => 'DeyvoraSync '.$plan['name'].' workspace',
                 'line_items[0][price_data][recurring][interval]' => $interval,
                 'line_items[0][quantity]' => 1,
                 'metadata[plan]' => $data['plan'],
